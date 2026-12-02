@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use or refer to this software, please cite it as below."
+type: software
+title: data-governance-stewardship-kit
+abstract: "A working data-governance operating model in a repo: a register of critical data elements with owners and stewards, data-quality rules as code, weekly scorecards per data owner, an issue log with an acknowledgement SLA, adoption stages, and an agent that drafts the steward's follow-up note without ever touching a personal value."
+authors:
+  - given-names: Flavio
+    family-names: Mericio
+version: 0.1.0
+date-released: "2026-11-20"
+license: MIT
+repository-code: "https://github.com/flam7791/data-governance-stewardship-kit"
+url: "https://github.com/flam7791/data-governance-stewardship-kit"
+keywords:
+  - data-governance
+  - data-quality
+  - dama-dmbok
+  - data-stewardship
+  - cdmp
