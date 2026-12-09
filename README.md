@@ -1,10 +1,22 @@
 # data-governance-stewardship-kit
 
+[![checks](https://github.com/flam7791/data-governance-stewardship-kit/actions/workflows/checks.yml/badge.svg)](https://github.com/flam7791/data-governance-stewardship-kit/actions/workflows/checks.yml) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)
+
 **A working data-governance operating model in a repo: a register of critical data elements with owners and stewards, data-quality rules as code, weekly scorecards per data owner, an issue log with an acknowledgement SLA, adoption stages, and an agent that drafts the steward's follow-up note without ever touching a personal value.**
 
 ## The problem
 
 Data governance programmes usually stall between the policy and the people. The framework exists, the catalogue has a field for "owner", and the quality dashboard is red, but nobody can say which owner should act this week, on what, and whether they are actually adopting the practice. This kit treats governance as a change programme: every critical data element has a named owner and steward, a definition and a rule; quality is measured weekly; and adoption is tracked by what owners do, not by what the policy says.
+
+## Read it in 10 minutes
+
+| Question | Where |
+|---|---|
+| Who owns what, and who acts? | [The operating model](#the-operating-model) below: RACI per domain, targets by criticality, the SLA |
+| What does an owner actually receive? | [Weekly scorecard](reports/example/scorecard.md) and [the steward's note](reports/example/note_bookings.md) |
+| Why these choices? | [Design decisions](docs/design-decisions.md) |
+| How good is the agent, honestly? | [Evals](evals/EVALS.md) and the [independent judge report](docs/JUDGE_REPORT.md) |
+| How would it run in a pilot? | [OPERATIONS.md](OPERATIONS.md): release gate, monitoring, incident runbook |
 
 ## What it does
 
@@ -25,6 +37,29 @@ flowchart LR
 3. **Score** each CDE against its target (green, amber, red) and each data owner across their CDEs, with a six-week trend.
 4. **Track adoption**: every red CDE raises an issue; the owner's team acknowledges it within an SLA. Domains move from Aware to Defined, Measured and Managed, and only reach Managed when at least 80% of issues are acknowledged on time.
 5. **Draft the follow-up** with the `owner-nudge` agent skill: a short, blame-free note from the steward to the owner with one ask, using only figures and record IDs from `facts.json`, marked DRAFT for the steward to review and send.
+
+## The operating model
+
+Roles, not people, in [`config/stewardship.json`](config/stewardship.json). Each domain has one accountable data owner in the business, so a red scorecard always has someone who can act on it.
+
+| RACI | Role, per domain | What it does in the kit |
+|---|---|---|
+| Accountable | Data owner (a business head, e.g. Head of Booking Operations) | receives the weekly scorecard; their team acknowledges each red CDE within the 5-day SLA |
+| Responsible | Data steward | keeps the CDE definitions and rules; reviews and sends the follow-up note the agent drafts |
+| Consulted | Platform team | consulted on root causes in the source systems |
+| Informed | Data governance office | sees adoption stages across domains |
+
+Quality targets follow criticality: critical 99%, high 97%, medium 95%.
+
+What it covers of DAMA-DMBOK, and what it leaves out:
+
+| Knowledge area | In the kit |
+|---|---|
+| Data governance | ownership and stewardship model, issue SLA, adoption stages (Aware, Defined, Measured, Managed) |
+| Data quality | rules as code across completeness, validity, uniqueness, consistency and timeliness; scorecards with a six-week trend |
+| Metadata | CDE register with business definition, dataset, field, criticality and classification; `check-config` fails a CDE with no owner, definition or rule |
+| Data security | classification per CDE; rules return record IDs, never values, so restricted personal data stays in the source |
+| Not covered | master and reference data management, lineage, retention: they need a catalogue or MDM platform (Collibra, Purview, Informatica) that this kit would feed, not replace |
 
 ## Example (synthetic data)
 
@@ -78,6 +113,12 @@ Designed for production; operated as a prototype. [OPERATIONS.md](OPERATIONS.md)
 - **The agent drafts; the steward sends.**
 
 More in [docs/design-decisions.md](docs/design-decisions.md).
+
+## Related repositories
+
+- [bank-agent-control-tower](https://github.com/flam7791/bank-agent-control-tower): the same owner-and-control discipline applied to a bank's AI models and agents.
+- [knowledge-base-readiness](https://github.com/flam7791/knowledge-base-readiness): content quality and ownership for the documents a knowledge agent answers from.
+- [ai-value-realisation](https://github.com/flam7791/ai-value-realisation): baselines, owners and Finance validation for the value AI use cases claim.
 
 ## Author
 
