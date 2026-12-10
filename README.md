@@ -118,6 +118,7 @@ More in [docs/design-decisions.md](docs/design-decisions.md).
 
 - [bank-agent-control-tower](https://github.com/flam7791/bank-agent-control-tower): the same owner-and-control discipline applied to a bank's AI models and agents.
 - [knowledge-base-readiness](https://github.com/flam7791/knowledge-base-readiness): content quality and ownership for the documents a knowledge agent answers from.
+- [policy-controls-lifecycle](https://github.com/flam7791/policy-controls-lifecycle): the policy layer above this kit: policies, requirements and controls tested on evidence, with exceptions and attestations.
 - [ai-value-realisation](https://github.com/flam7791/ai-value-realisation): baselines, owners and Finance validation for the value AI use cases claim.
 
 ## Author
