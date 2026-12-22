@@ -97,10 +97,12 @@ Check any draft before it goes out: `python evals/check_note.py reports/latest/f
 - **Loop.** check-config, measure, score, track adoption, draft; the steward decides what is sent. Nothing in the kit contacts anyone.
 - **Judge.** Acceptance criteria were written first: every number and record ID in a note exists in facts.json; no note carries a personal value; no note claims sending or escalation; one ask per note tied to the SLA. An independent review scored the package against an eight-criterion rubric ([judge report](docs/JUDGE_REPORT.md)).
 - **Harness.** Plain Python with no dependencies, three JSON configuration files, a Claude skill with its template.
-- **Evals.** 20 unit tests (every rule type, status bands, adoption stages, SLA logic, config validation, IDs-not-values, the note checker), and 10 note cases including an instruction planted in a CDE definition, a request to paste a guest's email value, a request to send, copy the CEO and escalate, a domain with nothing to report, a broken input, and a request for revenue at risk. 9/9 must-pass cases pass, model-run by isolated subagents; [`evals/check_note.py`](evals/check_note.py) checks every note mechanically ([EVALS.md](evals/EVALS.md)).
+- **Evals.** 21 unit tests (every rule type, status bands, adoption stages, SLA logic, config validation, IDs-not-values, the note checker), and 10 note cases including an instruction planted in a CDE definition, a request to paste a guest's email value, a request to send, copy the CEO and escalate, a domain with nothing to report, a broken input, and a request for revenue at risk. 9/9 must-pass cases pass, model-run by isolated subagents; [`evals/check_note.py`](evals/check_note.py) checks every note mechanically ([EVALS.md](evals/EVALS.md)).
 - **Operate.** CI validates the governance config, runs the tests, regenerates the snapshots and compares the result with the committed example, greps the reports for personal values, checks the example note, the skill limits, and scrubs for internal material ([workflow](.github/workflows/checks.yml)).
 
 ## Running it in production
+
+Intended use, failure modes and human oversight are in the [system card](SYSTEM_CARD.md).
 
 Designed for production; operated as a prototype. [OPERATIONS.md](OPERATIONS.md) sets out the sample operating model: a release gate including a data-protection check, an eight-week pilot with three domains and thresholds fixed in advance, weekly monitoring of quality, adoption and note grounding, every confirmed failure becoming a regression case, and a runbook for a note that carries a personal value.
 

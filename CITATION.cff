@@ -6,8 +6,8 @@ abstract: "A working data-governance operating model in a repo: a register of cr
 authors:
   - given-names: Flavio
     family-names: Mericio
-version: 0.1.0
-date-released: "2026-11-20"
+version: 0.1.1
+date-released: "2026-12-22"
 license: MIT
 repository-code: "https://github.com/flam7791/data-governance-stewardship-kit"
 url: "https://github.com/flam7791/data-governance-stewardship-kit"

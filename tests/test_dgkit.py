@@ -14,7 +14,7 @@ from dgkit.cli import check_config  # noqa: E402
 from dgkit.data import generate  # noqa: E402
 from dgkit.report import to_markdown  # noqa: E402
 from dgkit.rules import evaluate  # noqa: E402
-from dgkit.scorecard import run, status  # noqa: E402
+from dgkit.scorecard import rounded, run, status  # noqa: E402
 
 
 def cfg(name):
@@ -109,6 +109,11 @@ class Scorecard(unittest.TestCase):
             if r is not None and r < 0.8:
                 self.assertNotEqual(o["adoption"]["stage"], "Managed")
                 self.assertTrue(o["nudge"])
+
+    def test_just_under_the_sla_target_is_not_managed(self):
+        self.assertLess(rounded(35 / 44, 0.8, 2), 0.8)   # 79.5% used to be read as 80%
+        self.assertEqual(rounded(4 / 5, 0.8, 2), 0.8)
+        self.assertEqual(rounded(0.914, 0.8, 2), 0.91)
 
     def test_no_personal_values_in_outputs(self):
         md = to_markdown(self.f, {"organisation": "t"})

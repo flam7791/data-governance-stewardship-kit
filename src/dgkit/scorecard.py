@@ -14,6 +14,21 @@ from .rules import evaluate
 STAGES = ["Aware", "Defined", "Measured", "Managed"]
 
 
+def rounded(value: float, limit: float, digits: int = 0, at_most: bool = False):
+    """Round for display without turning a miss into a pass: against a minimum of 80, 79.6 is shown
+    as 79, not 80. Set at_most for a limit that must not be exceeded (24.4 against 24 is shown as
+    25). Equality within floating-point noise counts as equal."""
+    shown = round(value, digits) if digits else round(value)
+    if abs(value - limit) < 1e-9:
+        return round(limit, digits) if digits else round(limit)
+    step = 10 ** -digits if digits else 1
+    if not at_most and value < limit <= shown:
+        shown -= step
+    elif at_most and value > limit >= shown:
+        shown += step
+    return round(shown, digits) if digits else shown
+
+
 def status(rate: float, target: float, margin: float) -> str:
     if rate >= target:
         return "green"
@@ -74,7 +89,7 @@ def run(data_dir: str, register: dict, rules_cfg: dict, stewardship: dict, weeks
         defined = bool(info.get("data_owner")) and bool(info.get("data_steward")) and all(c["definition"].strip() for c in dcdes)
         coverage = sum(1 for c in dcdes if c["rules"]) / len(dcdes)
         recent = [i for i in issues if i["domain"] == d and i["week"] in weeks[-4:]]
-        sla_rate = round(sum(i["within_sla"] for i in recent) / len(recent), 2) if recent else None
+        sla_rate = rounded(sum(i["within_sla"] for i in recent) / len(recent), 0.8, 2) if recent else None
         stage = "Aware"
         if defined:
             stage = "Defined"

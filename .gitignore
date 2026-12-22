@@ -9,3 +9,4 @@ data/
 reports/latest/
 evals/cases/_data/
 PUSH.md
+*.egg-info/
