@@ -2,11 +2,15 @@
 
 [![checks](https://github.com/flam7791/data-governance-stewardship-kit/actions/workflows/checks.yml/badge.svg)](https://github.com/flam7791/data-governance-stewardship-kit/actions/workflows/checks.yml) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)
 
-**A working data-governance operating model in a repo: a register of critical data elements with owners and stewards, data-quality rules as code, weekly scorecards per data owner, an issue log with an acknowledgement SLA, adoption stages, and an agent that drafts the steward's follow-up note without ever touching a personal value.**
+**Data ownership that works: who has to act this week, and on what.**
 
-## The problem
+**The problem.** Data governance often stalls between the policy and the people. The dashboard is red, but nobody can say which owner should act this week.
 
-Data governance programmes usually stall between the policy and the people. The framework exists, the catalogue has a field for "owner", and the quality dashboard is red, but nobody can say which owner should act this week, on what, and whether they are actually adopting the practice. This kit treats governance as a change programme: every critical data element has a named owner and steward, a definition and a rule; quality is measured weekly; and adoption is tracked by what owners do, not by what the policy says.
+![Three data owners with their score, how fast they respond, and their stage](docs/img/result.png)
+
+**The result.** Every critical data element has an owner, a rule and a target. Owners get a weekly scorecard, and an agent drafts the follow-up note using record numbers only, never a personal value.
+
+> Independent project. Every organisation in it is fictional and all data is synthetic.
 
 ## Read it in 10 minutes
 
@@ -125,6 +129,4 @@ More in [docs/design-decisions.md](docs/design-decisions.md).
 
 ## Author
 
-Built by Flavio ([@flam7791](https://github.com/flam7791)), a Certified Data Management Professional (CDMP) who designs data, information and AI governance for large organisations and builds AI automation for SMEs.
-
-MIT licence.
+Built by Flavio ([@flam7791](https://github.com/flam7791)). MIT licence.
